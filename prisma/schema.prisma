@@ -1,10 +1,25 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id        String   @default(uuid())
+  name      String?
+  email     String   @unique
+  role      Role     @default(MEMBER)
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
 
+enum Role {
+  ADMIN
+  MANAGER
+  MEMBER
+}
