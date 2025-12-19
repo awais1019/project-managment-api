@@ -5,7 +5,8 @@ import { RegisterDto } from './dto/register.dto';
 import * as bcrypt from 'bcrypt';
 import { User } from 'generated/prisma/client';
 import { JwtService } from '@nestjs/jwt';
-import { JwtPayload } from './types/payload.type';
+import { JwtPayload } from './types/jwtPayload.type';
+import { AuthUser } from './types/authUser.type';
 
 @Injectable()
 export class AuthService {
@@ -36,12 +37,8 @@ export class AuthService {
     return result;
   }
 
-  async login(user: { email: string; password: string }) {
-    const validateUser = await this.validateUser(user.email, user.password);
-    if (!validateUser) {
-      throw new Error('Invalid credentials');
-    }
-    return this.generateJwtToken(validateUser);
+  async login(user: AuthUser) {
+    return this.generateJwtToken(user);
   }
   async validateUser(email: string, plainPassword: string): Promise<Omit<User, 'password'> | null> {
     const user = await this.prisma.user.findUnique({ where: { email } });
@@ -56,7 +53,7 @@ export class AuthService {
     const { password, ...result } = user;
     return result;
   }
-  async generateJwtToken(user: { id: string; email: string; role: string }) {
+  async generateJwtToken(user: AuthUser) {
     const payload = { sub: user.id, email: user.email, role: user.role };
     const accessToken = await this.jwtService.signAsync(payload, {
       secret: process.env.JWT_SECRET || 'defaultSecretKey',

@@ -1,4 +1,5 @@
-import { IsEmail, IsNotEmpty, MinLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional, MinLength } from 'class-validator';
+import { Role } from 'generated/prisma/enums';
 
 export class RegisterDto {
   @IsEmail()
@@ -8,4 +9,7 @@ export class RegisterDto {
   password: string;
   @IsNotEmpty()
   name: string;
+
+  @IsOptional()
+  role?: Role;
 }
