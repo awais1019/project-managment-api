@@ -4,6 +4,8 @@ import { RegisterDto } from './dto/register.dto';
 import { JwtAuthGuard } from './jwtAuthGuard';
 import { LocalAuthGuard } from './localAuthGuard';
 import { AuthUser } from './types/authUser.type';
+import { Roles } from 'src/decorators/role.decorator';
+import { RolesGuard } from './rolesGuard';
 
 @Controller('auth')
 export class AuthController {
@@ -19,9 +21,10 @@ export class AuthController {
     return this.authService.login(req.user);
   }
   @Get()
-  @UseGuards(JwtAuthGuard)
+  @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
   getProfile() {
-    return 'app is running';
+    return 'app is running and i am a protected route for admin only';
   }
   @Post('refresh-token')
   async refreshToken(@Body('refreshToken') refreshToken: string) {
