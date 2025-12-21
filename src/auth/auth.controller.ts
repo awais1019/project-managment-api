@@ -1,11 +1,8 @@
-import { Body, Controller, Get, Post, UseGuards, Request } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards, Request } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { RegisterDto } from './dto/register.dto';
-import { JwtAuthGuard } from './jwtAuthGuard';
+import { RegisterDto } from '../dto/register.dto';
 import { LocalAuthGuard } from './localAuthGuard';
-import { AuthUser } from './types/authUser.type';
-import { Roles } from 'src/decorators/role.decorator';
-import { RolesGuard } from './rolesGuard';
+import { AuthUser } from '../types/authUser.type';
 
 @Controller('auth')
 export class AuthController {
@@ -20,12 +17,7 @@ export class AuthController {
   async login(@Request() req: { user: AuthUser }) {
     return this.authService.login(req.user);
   }
-  @Get()
-  @Roles('ADMIN')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  getProfile() {
-    return 'app is running and i am a protected route for admin only';
-  }
+
   @Post('refresh-token')
   async refreshToken(@Body('refreshToken') refreshToken: string) {
     return this.authService.refreshTokenandGenerate(refreshToken);

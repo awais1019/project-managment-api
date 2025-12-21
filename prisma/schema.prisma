@@ -9,17 +9,48 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  name      String?
-  email     String   @unique
-  role      Role     @default(MEMBER)
-  password  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String       @id @default(uuid())
+  name        String?
+  email       String       @unique
+  role        Role         @default(MEMBER)
+  password    String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  teamMembers TeamMember[]
+  ownedTeams  Team[]       @relation("TeamOwner")
+}
+
+model Team {
+  id        String       @id @default(uuid())
+  name      String
+  ownerId   String
+  owner     User         @relation("TeamOwner", fields: [ownerId], references: [id])
+  members   TeamMember[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model TeamMember {
+  id        String         @id @default(uuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id])
+  teamId    String
+  team      Team           @relation(fields: [teamId], references: [id])
+  role      TeamMemberRole @default(MEMBER)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([userId, teamId])
 }
 
 enum Role {
   ADMIN
+  MANAGER
+  MEMBER
+}
+
+enum TeamMemberRole {
+  OWNER
   MANAGER
   MEMBER
 }

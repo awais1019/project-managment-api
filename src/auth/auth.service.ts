@@ -1,12 +1,12 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 
 import { PrismaService } from 'src/prisma/prisma.service';
-import { RegisterDto } from './dto/register.dto';
+import { RegisterDto } from '../dto/register.dto';
 import * as bcrypt from 'bcrypt';
 import { User } from 'generated/prisma/client';
 import { JwtService } from '@nestjs/jwt';
-import { JwtPayload } from './types/jwtPayload.type';
-import { AuthUser } from './types/authUser.type';
+import { JwtPayload } from '../types/jwtPayload.type';
+import { AuthUser } from '../types/authUser.type';
 
 @Injectable()
 export class AuthService {

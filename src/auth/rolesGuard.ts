@@ -2,7 +2,7 @@ import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Role } from 'generated/prisma/enums';
 import { ROLES_KEY } from 'src/decorators/role.decorator';
-import { JwtPayload } from './types/jwtPayload.type';
+import { JwtPayload } from '../types/jwtPayload.type';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
