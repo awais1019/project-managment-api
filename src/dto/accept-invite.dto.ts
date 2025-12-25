@@ -1,18 +1,14 @@
 import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { TeamMemberRole } from 'generated/prisma/browser';
+import { TeamMemberRole } from 'generated/prisma/enums';
 
-export class InviteMemberDto {
+export class AcceptInviteDto {
+  @IsNotEmpty()
+  @IsString()
+  token: string;
+
   @IsNotEmpty()
   @IsString()
   userId: string;
-
-  @IsNotEmpty()
-  @IsString()
-  teamId: string;
-
-  @IsOptional()
-  @IsString()
-  invitorId?: string;
 
   @IsOptional()
   @IsEnum(TeamMemberRole)

@@ -26,6 +26,7 @@ model Team {
   ownerId   String
   owner     User         @relation("TeamOwner", fields: [ownerId], references: [id])
   members   TeamMember[]
+  invitations TeamInvitation[]
   createdAt DateTime     @default(now())
   updatedAt DateTime     @updatedAt
 }
@@ -42,7 +43,17 @@ model TeamMember {
 
   @@unique([userId, teamId])
 }
-
+model TeamInvitation {
+  id        String   @id @default(uuid())
+  email     String
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id])
+  status    InvitationStatus   @default(PENDING)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
 enum Role {
   ADMIN
   MANAGER
@@ -54,3 +65,10 @@ enum TeamMemberRole {
   MANAGER
   MEMBER
 }
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
